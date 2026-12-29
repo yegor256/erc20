@@ -41,14 +41,14 @@ class ERC20::FakeWallet
   # @param [String] address Public key, in hex, starting from '0x'
   # @param [Integer] tokens How many tokens to put there
   def set_balance(address, tokens)
-    @balances[address] = tokens
+    @balances[address.downcase] = tokens
   end
 
   # Set balance, to be returned by the +balance()+.
   # @param [String] address Public key, in hex, starting from '0x'
   # @param [Integer] wei How many wei to put there
   def set_eth_balance(address, wei)
-    @eth_balances[address] = wei
+    @eth_balances[address.downcase] = wei
   end
 
   # Get ERC20 balance of a public address.
@@ -57,7 +57,7 @@ class ERC20::FakeWallet
   # @return [Integer] Balance, in tokens
   def balance(address)
     to_address(address)
-    b = @balances[address] || 42_000_000
+    b = @balances[address.downcase] || 42_000_000
     @history << { method: :balance, address:, result: b }
     b
   end
@@ -68,7 +68,7 @@ class ERC20::FakeWallet
   # @return [Integer] Balance, in tokens
   def eth_balance(address)
     to_address(address)
-    b = @eth_balances[address] || 77_000_000_000_000_000
+    b = @eth_balances[address.downcase] || 77_000_000_000_000_000
     @history << { method: :eth_balance, address:, result: b }
     b
   end
