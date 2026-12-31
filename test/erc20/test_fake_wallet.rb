@@ -68,6 +68,34 @@ class TestFakeWallet < ERC20::Test
     assert_equal(b, w.eth_balance(a))
   end
 
+  def test_reads_token_balance_across_address_cases
+    wallet = ERC20::FakeWallet.new
+    address = "0x#{'Ab' * 20}"
+    wallet.set_balance(address, 17)
+    assert_equal(17, wallet.balance(address.downcase))
+    wallet.set_balance(address.downcase, 0)
+    assert_equal(0, wallet.balance(address))
+  end
+
+  def test_reads_eth_balance_across_address_cases
+    wallet = ERC20::FakeWallet.new
+    address = "0x#{'Ab' * 20}"
+    wallet.set_eth_balance(address, 23)
+    assert_equal(23, wallet.eth_balance(address.downcase))
+    wallet.set_eth_balance(address.downcase, 0)
+    assert_equal(0, wallet.eth_balance(address))
+  end
+
+  def test_keeps_balances_separate_by_address
+    wallet = ERC20::FakeWallet.new
+    first = "0x#{'Ab' * 20}"
+    other = "0x#{'Ab' * 19}Ac"
+    wallet.set_balance(first, 17)
+    wallet.set_eth_balance(other, 23)
+    assert_equal(42_000_000, wallet.balance(other.downcase))
+    assert_equal(77_000_000_000_000_000, wallet.eth_balance(first.downcase))
+  end
+
   def test_reads_sum_of_payment
     assert_predicate(
       ERC20::FakeWallet.new.sum_of('0xcf0598d640d4bea3367e6af28a08c54342a39156afd292a31453778e4755945d'), :positive?
