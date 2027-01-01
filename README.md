@@ -166,7 +166,7 @@ bundle exec rake
 
 If it's clean and you don't see any error messages, submit your pull request.
 
-[gem]: https://github.com/rubygems/rubygems
+[gem]: https://github.com/ruby/rubygems
 [Ethereum]: https://en.wikipedia.org/wiki/Ethereum
 [ERC20]: https://ethereum.org/en/developers/docs/standards/tokens/erc-20/
 [JSON-RPC]: https://ethereum.org/en/developers/docs/apis/json-rpc/
